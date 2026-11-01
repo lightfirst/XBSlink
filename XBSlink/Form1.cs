@@ -108,6 +108,8 @@ namespace XBSlink
         private System.Windows.Forms.Timer timer_easytier_dhcp = null;
         private string last_easytier_vip = null;
 
+        private int sortColumn = -1;
+
         public FormMain()
         {
 #if DEBUG
@@ -1062,6 +1064,76 @@ namespace XBSlink
             return null;
         }
 
+        // ListView 排序比较器
+        public class ListViewItemComparer : System.Collections.IComparer
+        {
+            private int col;
+            private SortOrder order;
+
+            public ListViewItemComparer()
+            {
+                col = 0;
+                order = SortOrder.Ascending;
+            }
+
+            public ListViewItemComparer(int column, SortOrder order)
+            {
+                col = column;
+                this.order = order;
+            }
+
+            public int Compare(object x, object y)
+            {
+                ListViewItem itemX = (ListViewItem)x;
+                ListViewItem itemY = (ListViewItem)y;
+
+                // 如果是第1列（节点数）或第2列（最大值），按数字排序
+                if (col == 1 || col == 2)
+                {
+                    int valX, valY;
+                    // 如果解析失败，当作 0 处理
+                    if (!int.TryParse(itemX.SubItems[col].Text, out valX)) valX = 0;
+                    if (!int.TryParse(itemY.SubItems[col].Text, out valY)) valY = 0;
+
+                    if (order == SortOrder.Ascending)
+                        return valX.CompareTo(valY);
+                    else
+                        return valY.CompareTo(valX);
+                }
+                else // 如果是第0列（房间名），按字符串排序
+                {
+                    string strX = itemX.SubItems[col].Text;
+                    string strY = itemY.SubItems[col].Text;
+
+                    if (order == SortOrder.Ascending)
+                        return String.Compare(strX, strY, StringComparison.OrdinalIgnoreCase);
+                    else
+                        return String.Compare(strY, strX, StringComparison.OrdinalIgnoreCase);
+                }
+            }
+        }
+
+        private void listView_clouds_ColumnClick(object sender, ColumnClickEventArgs e)
+        {
+            // 如果点击的是当前列，切换升序/降序
+            if (e.Column == sortColumn)
+            {
+                if (listView_clouds.Sorting == SortOrder.Ascending)
+                    listView_clouds.Sorting = SortOrder.Descending;
+                else
+                    listView_clouds.Sorting = SortOrder.Ascending;
+            }
+            else
+            {
+                // 如果是新列，默认升序
+                sortColumn = e.Column;
+                listView_clouds.Sorting = SortOrder.Ascending;
+            }
+
+            listView_clouds.ListViewItemSorter = new ListViewItemComparer(e.Column, listView_clouds.Sorting);
+            listView_clouds.Sort(); // 触发排序
+        }
+
         private void timer1_Tick(object sender, EventArgs e)
         {
             if (switch_tab != null)
@@ -1680,6 +1752,7 @@ namespace XBSlink
         private void initCloudListView()
         {
             listView_clouds.Items.Clear();
+            listView_clouds.ListViewItemSorter = null;
             ImageList il = new ImageList();
             il.Images.Add(Properties.Resources.icon_key);
             listView_clouds.SmallImageList = il;

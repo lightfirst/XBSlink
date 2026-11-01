@@ -32,7 +32,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("Oliver Seuffert")]
 [assembly: AssemblyProduct("XBSlink")]
 [assembly: AssemblyCopyright("Copyright Oliver Seuffert © 2013")]
-[assembly: AssemblyTrademark("xbslink@secudb.de | http://www.secudb.de/~seuffert/xbslink/")]
+[assembly: AssemblyTrademark("xbslink@secudb.de | http://10.165.0.105/cloudlist.php")]
 [assembly: AssemblyCulture("")]
 
 // Durch Festlegen von ComVisible auf "false" werden die Typen in dieser Assembly unsichtbar 
@@ -43,5 +43,5 @@ using System.Runtime.InteropServices;
 // Die folgende GUID bestimmt die ID der Typbibliothek, wenn dieses Projekt für COM verfügbar gemacht wird
 [assembly: Guid("cf940b99-b2ae-499e-a618-99810a5a994f")]
 
-[assembly: AssemblyVersion("0.9.7.4")]
-[assembly: AssemblyFileVersion("0.9.7.4")]
+[assembly: AssemblyVersion("0.9.7.5")]
+[assembly: AssemblyFileVersion("0.9.7.5")]
